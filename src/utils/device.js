@@ -30,13 +30,5 @@ export function getDeviceName() {
         browser = "Safari";
     }
 
-    const deviceName = `${operatingSystem} - ${browser}`;
-
-    console.log("=== DETEKSI PERANGKAT ===");
-    console.log("User Agent:", userAgent);
-    console.log("Sistem Operasi:", operatingSystem);
-    console.log("Browser:", browser);
-    console.log("Nama Perangkat:", deviceName);
-
-    return deviceName;
+    return `${operatingSystem} - ${browser}`;
 }

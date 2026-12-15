@@ -1,47 +1,57 @@
+import trustLogo from "../assets/trust-logo.png";
+
+const LANDING_PAGE_URL = import.meta.env.VITE_LANDING_PAGE_URL || "";
+
 function Header({
     email,
     isAuthenticated,
-    onAccountSettings,
     onLogout,
-    accountSettingsOpen = false,
 }) {
     return (
         <header className="header">
-            <div className="brand">
-                <div className="brand-icon">B</div>
+            <div className="header-inner">
+                <div className="brand">
+                    <div className="brand-logo">
+                        <img
+                            src={trustLogo}
+                            alt="Logo TRUST Auto Care and Service"
+                        />
+                    </div>
 
-                <div className="brand-info">
-                    <h1>Bengkel2.0</h1>
-                    <p>Customer Segmentation System</p>
+                    <div className="brand-info">
+                        <h1>TRUST</h1>
+                        <p>Auto Care and Service</p>
+                    </div>
+                </div>
+
+                <div className="user-session">
+                    {LANDING_PAGE_URL && (
+                        <a
+                            href={LANDING_PAGE_URL}
+                            className="button button-header-outline button-sm"
+                        >
+                            ← Landing Page
+                        </a>
+                    )}
+
+                    {isAuthenticated && (
+                        <div id="userSessionBar" className="user-session">
+                            <span id="currentUserEmail" className="user-email">
+                                {email}
+                            </span>
+
+                            <button
+                                type="button"
+                                className="button button-header-outline button-sm"
+                                id="logoutButton"
+                                onClick={onLogout}
+                            >
+                                Keluar
+                            </button>
+                        </div>
+                    )}
                 </div>
             </div>
-
-            {isAuthenticated && (
-                <div id="userSessionBar" className="user-session">
-                    <span id="currentUserEmail" className="user-email">
-                        {email}
-                    </span>
-
-                    <button
-                        type="button"
-                        className="button button-secondary button-sm"
-                        id="accountSettingsButton"
-                        aria-expanded={accountSettingsOpen}
-                        onClick={onAccountSettings}
-                    >
-                        Pengaturan Akun
-                    </button>
-
-                    <button
-                        type="button"
-                        className="button button-secondary button-sm"
-                        id="logoutButton"
-                        onClick={onLogout}
-                    >
-                        Keluar
-                    </button>
-                </div>
-            )}
         </header>
     );
 }

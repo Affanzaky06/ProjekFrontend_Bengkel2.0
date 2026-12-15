@@ -73,15 +73,29 @@ Jalankan development server:
 npm run dev
 ```
 
-## Konfigurasi API
+## Konfigurasi API & Navigasi
 
 Frontend membutuhkan alamat backend untuk menjalankan komunikasi dengan layanan API.
 
-Buat file `.env` untuk pengembangan lokal:
+Buat file `.env` (lihat `.env.example`) untuk pengembangan lokal:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8001
+VITE_LANDING_PAGE_URL=
 ```
+
+> Isi `VITE_LANDING_PAGE_URL` dengan URL Landing Page jika ingin menampilkan tombol **← Landing Page** di header.
+
+## Panduan Singkat Penggunaan Aplikasi
+
+1. Masuk menggunakan akun admin pada halaman login (atau lakukan **Inisialisasi Akun** jika baru pertama kali digunakan).
+2. Pada halaman **Segmentasi Pelanggan**, unggah file database transaksi **Microsoft Access (`.mdb`)** dari Bengkel2.0 lalu klik **Mulai Segmentasi** *(atau gunakan tombol **Muat Cadangan (CSV/JSON)** jika ingin melihat hasil olahan sebelumnya secara offline)*.
+3. Tinjau ringkasan segmen, metrik **RFM** (*Recency*, *Frequency*, *Monetary*), karakteristik tiap segmen, serta **Rekomendasi Promosi**.
+4. Klik salah satu kartu segmen untuk memfilter pelanggan sasaran, salin **Template Pesan WhatsApp**, dan unduh daftar pelanggan (`.csv`) untuk promosi manual melalui WhatsApp.
+
+## Dokumentasi Penggunaan Model AI
+
+Model segmentasi pelanggan (RFM + Clustering) dan Chatbot AI dikelola pada layanan backend/ML terpisah. Dokumentasi perbandingan kinerja 2 model AI, sumber data, dataset, API, dan library yang digunakan dilampirkan pada repository backend/ML terkait.
 
 Untuk deployment, konfigurasi `.env.production` menggunakan:
 

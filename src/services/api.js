@@ -51,11 +51,19 @@ async function apiRequest(path, options = {}) {
         requestBody = JSON.stringify(body);
     }
 
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-        method,
-        headers: requestHeaders,
-        body: requestBody,
-    });
+    let response;
+
+    try {
+        response = await fetch(`${API_BASE_URL}${path}`, {
+            method,
+            headers: requestHeaders,
+            body: requestBody,
+        });
+    } catch {
+        throw new Error(
+            "Tidak dapat terhubung ke server. Periksa koneksi internet atau pastikan backend sedang berjalan.",
+        );
+    }
 
     // Baca respons server.
     const contentType = response.headers.get("content-type") || "";
@@ -183,12 +191,20 @@ export async function downloadSegmentationFile(filePath) {
         downloadUrl = `${API_BASE_URL}/segmentasi/download/${encodeURIComponent(filePath)}`;
     }
 
-    const response = await fetch(downloadUrl, {
-        method: "GET",
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
+    let response;
+
+    try {
+        response = await fetch(downloadUrl, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+    } catch {
+        throw new Error(
+            "Tidak dapat terhubung ke server untuk mengunduh file.",
+        );
+    }
 
     if (!response.ok) {
         const error = new Error(

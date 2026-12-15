@@ -1,7 +1,7 @@
 function Footer() {
     return (
         <footer>
-            <div className="footer-brand">Bengkel2.0</div>
+            <div className="footer-brand">TRUST Auto Care and Service</div>
 
             <p>Customer Segmentation System</p>
         </footer>

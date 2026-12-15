@@ -157,9 +157,35 @@ function App() {
             <Header
                 email={email}
                 isAuthenticated={isAuthenticated}
-                onAccountSettings={handleOpenAccountSettings}
                 onLogout={handleLogout}
             />
+
+            {isAuthenticated && (
+                <nav className="subnav" aria-label="Navigasi Utama">
+                    <div className="subnav-inner">
+                        <button
+                            type="button"
+                            className={`subnav-tab ${!showAccountSettings ? "active" : ""}`}
+                            onClick={() => {
+                                setGlobalError("");
+                                setShowAccountSettings(false);
+                            }}
+                        >
+                            Segmentasi Pelanggan
+                        </button>
+
+                        <button
+                            type="button"
+                            id="accountSettingsButton"
+                            className={`subnav-tab ${showAccountSettings ? "active" : ""}`}
+                            aria-expanded={showAccountSettings}
+                            onClick={handleOpenAccountSettings}
+                        >
+                            Pengaturan Akun
+                        </button>
+                    </div>
+                </nav>
+            )}
 
             <main className="main-content">
                 {globalError && (

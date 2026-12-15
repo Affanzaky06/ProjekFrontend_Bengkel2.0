@@ -79,11 +79,35 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
 
         setAuthError("");
         setAuthSuccess("");
+
+        const trimmedEmail = loginData.email.trim();
+
+        if (!trimmedEmail || !loginData.password) {
+            setAuthError("Email dan password wajib diisi.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+            setAuthError("Format email tidak valid.");
+            return;
+        }
+
+        if (loginData.password.length < 8) {
+            setAuthError("Password minimal 8 karakter.");
+            return;
+        }
+
+        if (loginData.password.length > 128) {
+            setAuthError("Password maksimal 128 karakter.");
+            return;
+        }
+
         setLoading(true);
 
         try {
             const result = await login({
                 ...loginData,
+                email: trimmedEmail,
                 device_name: getDeviceName(),
             });
 
@@ -91,7 +115,7 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
             if (result.requires_initialization) {
                 setInitData((previous) => ({
                     ...previous,
-                    current_email: loginData.email,
+                    current_email: trimmedEmail,
                     current_password: loginData.password,
                 }));
 
@@ -110,7 +134,7 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
                 );
             }
 
-            onLoginSuccess(result, loginData.email);
+            onLoginSuccess(result, trimmedEmail);
         } catch (error) {
             setAuthError(error.message || "Login gagal.");
         } finally {
@@ -128,15 +152,67 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
         setInitError("");
         setInitSuccess("");
 
+        const currentEmail = initData.current_email.trim();
+        const newEmail = initData.new_email.trim();
+
+        if (
+            !currentEmail ||
+            !initData.current_password ||
+            !newEmail ||
+            !initData.new_password ||
+            !initData.confirm_new_password
+        ) {
+            setInitError("Semua kolom wajib diisi.");
+            return;
+        }
+
+        if (
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentEmail) ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)
+        ) {
+            setInitError("Format email tidak valid.");
+            return;
+        }
+
+        if (
+            initData.current_password.length < 8 ||
+            initData.new_password.length < 8
+        ) {
+            setInitError("Password minimal 8 karakter.");
+            return;
+        }
+
+        if (
+            initData.current_password.length > 128 ||
+            initData.new_password.length > 128
+        ) {
+            setInitError("Password maksimal 128 karakter.");
+            return;
+        }
+
         if (initData.new_password !== initData.confirm_new_password) {
             setInitError("Konfirmasi password baru tidak sama.");
+            return;
+        }
+
+        if (
+            newEmail === currentEmail &&
+            initData.new_password === initData.current_password
+        ) {
+            setInitError(
+                "Email baru atau password baru harus berbeda dari kredensial saat ini.",
+            );
             return;
         }
 
         setLoading(true);
 
         try {
-            const result = await initializeAccount(initData);
+            const result = await initializeAccount({
+                ...initData,
+                current_email: currentEmail,
+                new_email: newEmail,
+            });
 
             setInitSuccess(
                 result.message || "Inisialisasi akun berhasil. Silakan login.",
@@ -144,7 +220,7 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
 
             // Siapkan email baru untuk login berikutnya.
             setLoginData({
-                email: initData.new_email,
+                email: newEmail,
                 password: "",
                 device_name: loginData.device_name,
             });
@@ -165,7 +241,7 @@ function Auth({ onLoginSuccess, initialEmail = "" }) {
                 <div id="loginCard" className="panel auth-card">
                     <div className="eyebrow">AUTHENTICATION</div>
 
-                    <h2>Masuk ke Bengkel2.0</h2>
+                    <h2>Masuk ke TRUST Auto Care</h2>
 
                     <p className="auth-subtitle">
                         Silakan login menggunakan akun Anda untuk mengakses
